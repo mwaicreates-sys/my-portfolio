@@ -204,10 +204,10 @@
             '<div class="project-tags">' + tags.map(function (t) { return '<span class="tag">' + escapeHtml(t) + '</span>'; }).join('') + '</div>' +
             '<p class="project-copy">' + escapeHtml(p.description || '') + '</p>' +
             '<div class="project-actions">' +
-              (showLiveLink ? '<a href="' + p.liveUrl + '" target="_blank" rel="noopener" class="btn btn-primary">Visit Live Site <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a>' : '') +
+              (showLiveLink ? '<a href="' + safeUrl(p.liveUrl) + '" target="_blank" rel="noopener" class="btn btn-primary">Visit Live Site <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a>' : '') +
               '<span class="tag">' + escapeHtml(p.status) + '</span>' +
-              (p.caseStudyUrl ? '<a href="' + p.caseStudyUrl + '" target="_blank" rel="noopener" class="btn btn-glass">Case Study</a>' : '<button type="button" class="btn btn-glass btn-disabled" title="Case study coming soon">Case Study</button>') +
-              (p.liveUrl ? '<button type="button" class="btn btn-glass copy-link-btn" data-url="' + p.liveUrl + '">Copy link</button>' : '') +
+              (p.caseStudyUrl ? '<a href="' + safeUrl(p.caseStudyUrl) + '" target="_blank" rel="noopener" class="btn btn-glass">Case Study</a>' : '<button type="button" class="btn btn-glass btn-disabled" title="Case study coming soon">Case Study</button>') +
+              (p.liveUrl ? '<button type="button" class="btn btn-glass copy-link-btn" data-url="' + safeUrl(p.liveUrl) + '">Copy link</button>' : '') +
             '</div>' +
           '</div>' +
         '</div>';
@@ -231,13 +231,20 @@
     });
   }
 
+  // escapeHtml alone would still permit javascript: URIs in an href.
+  // Only http(s) links are ever emitted.
+  function safeUrl(u) {
+    u = String(u || '').trim();
+    return /^https?:\/\//i.test(u) ? escapeHtml(u) : '';
+  }
+
   function renderTech() {
     var root = document.getElementById('techRow');
     root.innerHTML = '';
     GMProjects.loadTechs().forEach(function (tc) {
       var wrap = document.createElement('div');
       wrap.className = 'tech-pill-wrap';
-      wrap.innerHTML = '<span class="tag tech-pill">' + tc.name + '</span><div class="tech-tip">' + tc.desc + '</div>';
+      wrap.innerHTML = '<span class="tag tech-pill">' + escapeHtml(tc.name) + '</span><div class="tech-tip">' + escapeHtml(tc.desc) + '</div>';
       wrap.addEventListener('mouseenter', function () { wrap.classList.add('open'); });
       wrap.addEventListener('mouseleave', function () { wrap.classList.remove('open'); });
       wrap.addEventListener('click', function () { wrap.classList.toggle('open'); });

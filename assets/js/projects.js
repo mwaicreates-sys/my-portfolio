@@ -6,6 +6,22 @@
   var ACTIVITY_KEY = 'gm-activity-v1';
   var VIEWS_KEY = 'gm-page-views';
 
+  // Writes that must not fail silently. A swallowed QuotaExceededError means
+  // the user believes they saved, refreshes, and loses the change.
+  function safeSet(key, value, label) {
+    try {
+      localStorage.setItem(key, value);
+      return true;
+    } catch (e) {
+      var quota = e && (e.name === 'QuotaExceededError' || e.code === 22 || e.number === -2147024882);
+      console.error('[GMProjects] failed to persist ' + key, e);
+      alert(quota
+        ? 'Could not save ' + label + ' — browser storage is full.\n\nRemove an unused screenshot or two and try again. Your last change was NOT saved.'
+        : 'Could not save ' + label + '. Your last change was NOT saved.');
+      return false;
+    }
+  }
+
   var DEFAULT_CROP = { scale: 1, x: 0, y: 0, rot: 0 };
   function freshCrop() { return Object.assign({}, DEFAULT_CROP); }
 
@@ -54,7 +70,7 @@
   }
 
   function saveProjects(list) {
-    try { localStorage.setItem(PROJECTS_KEY, JSON.stringify(list)); } catch (e) {}
+    return safeSet(PROJECTS_KEY, JSON.stringify(list), 'your projects');
   }
 
   function newProject() {
@@ -140,14 +156,12 @@
   }
 
   function setAvailable(val) {
-    try { localStorage.setItem(AVAILABLE_KEY, val ? '1' : '0'); } catch (e) {}
+    return safeSet(AVAILABLE_KEY, val ? '1' : '0', 'availability status');
   }
 
-  var DEFAULT_INQUIRIES = [
-    { id: 'q1', name: 'Faith Kimani', channel: 'WhatsApp', time: '2026-01-05T08:42:00Z', message: 'Hi Gerry — we run a dental clinic in Westlands and need a new site with online booking. What would a project like this cost?', contact: '254712345001', read: false },
-    { id: 'q2', name: 'Brian Otieno', channel: 'Email', time: '2026-01-04T10:00:00Z', message: 'Following up on the landing page for our car hire service. Can we schedule a call this week?', contact: 'brian.otieno@example.com', read: false },
-    { id: 'q3', name: 'Sarah Wanjiru', channel: 'Email', time: '2026-01-02T09:00:00Z', message: 'Loved the ABC Motors site. Do you also handle ongoing maintenance for existing WordPress sites?', contact: 'sarah.wanjiru@example.com', read: true }
-  ];
+  // Seeded with nothing on purpose: fabricated client inquiries on a public
+  // portfolio are a credibility risk, not a feature.
+  var DEFAULT_INQUIRIES = [];
   function loadInquiries() {
     try {
       var raw = localStorage.getItem(INQUIRIES_KEY);
@@ -155,7 +169,7 @@
     } catch (e) {}
     return JSON.parse(JSON.stringify(DEFAULT_INQUIRIES));
   }
-  function saveInquiries(list) { try { localStorage.setItem(INQUIRIES_KEY, JSON.stringify(list)); } catch (e) {} }
+  function saveInquiries(list) { return safeSet(INQUIRIES_KEY, JSON.stringify(list), 'inquiries'); }
 
   function loadActivity() {
     try { var raw = localStorage.getItem(ACTIVITY_KEY); if (raw) { var p = JSON.parse(raw); if (Array.isArray(p)) return p; } } catch (e) {}
@@ -198,7 +212,7 @@
     } catch (e) {}
     return JSON.parse(JSON.stringify(DEFAULT_TECHS));
   }
-  function saveTechs(list) { try { localStorage.setItem(TECHS_KEY, JSON.stringify(list)); } catch (e) {} }
+  function saveTechs(list) { return safeSet(TECHS_KEY, JSON.stringify(list), 'technologies'); }
 
   function timeAgo(ts) {
     var diff = Date.now() - ts;

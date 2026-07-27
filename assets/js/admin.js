@@ -93,8 +93,24 @@
     document.getElementById('exitDashboard').addEventListener('click', function () { window.location.href = 'index.html'; });
   }
 
+  var ALLOWED_IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
+  var MAX_IMAGE_BYTES = 4 * 1024 * 1024;
+
   function fileToDataUrl(file, cb) {
+    if (!file) return;
+    // accept="image/*" is a picker hint, not enforcement. SVG is excluded
+    // deliberately: it is inert inside <img>, but becomes a live XSS vector
+    // the moment anything renders it inline or via <object>.
+    if (ALLOWED_IMAGE_TYPES.indexOf(file.type) === -1) {
+      alert('Unsupported file type. Please upload a JPEG, PNG, or WebP image.');
+      return;
+    }
+    if (file.size > MAX_IMAGE_BYTES) {
+      alert('That image is ' + (file.size / 1048576).toFixed(1) + 'MB. Please use one under 4MB —\nimages are stored in browser storage, which fills up fast.');
+      return;
+    }
     var reader = new FileReader();
+    reader.onerror = function () { alert('Could not read that file. Please try another image.'); };
     reader.onload = function () { cb(reader.result); };
     reader.readAsDataURL(file);
   }
