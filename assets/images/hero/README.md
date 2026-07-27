@@ -1,0 +1,1 @@
+Hero/project images are uploaded through the Admin panel (Projects tab) and stored in the visitor's browser (localStorage), since this is a static, backend-free site. There are no static files to place here manually — upload via /admin.html instead.

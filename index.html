@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gerry Mwai — Web Designer &amp; Developer, Nairobi</title>
+<meta name="description" content="Gerry Mwai designs and builds modern, high-performance websites for businesses in Nairobi, Kenya and beyond.">
+<meta name="theme-color" content="#0A0A0A">
+<link rel="icon" href="assets/images/logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+
+<a href="#main" class="skip-link">Skip to content</a>
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<nav class="nav" id="nav">
+  <a href="#main" class="nav-brand"><img src="assets/images/logo.svg" alt=""> Gerry Mwai</a>
+  <div class="nav-links" id="navLinks">
+    <a href="#work" data-section="work">Work</a>
+    <a href="#services" data-section="services">Services</a>
+    <a href="#about" data-section="about">About</a>
+    <a href="#contact" data-section="contact">Contact</a>
+  </div>
+  <div class="nav-actions">
+    <button type="button" class="icon-btn" id="themeToggle" aria-label="Toggle theme"></button>
+    <button type="button" class="btn btn-primary" id="startProjectBtn">Start a Project</button>
+    <button type="button" class="icon-btn" id="mobileMenuBtn" aria-label="Open menu" style="display:none">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+    </button>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <div class="mobile-menu-top">
+    <span style="font-weight:700;font-size:17px">Gerry Mwai</span>
+    <button type="button" class="icon-btn" id="mobileMenuClose" aria-label="Close menu">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+  <div class="mobile-links">
+    <a href="#work" data-section="work">Work</a>
+    <a href="#services" data-section="services">Services</a>
+    <a href="#about" data-section="about">About</a>
+    <a href="#contact" data-section="contact">Contact</a>
+    <button type="button" class="btn btn-primary" style="margin-top:20px;width:100%;justify-content:center" id="mobileStartBtn">Start a Project</button>
+  </div>
+</div>
+
+<section id="main" class="hero">
+  <div class="hero-blob hero-blob-1"></div>
+  <div class="hero-blob hero-blob-2"></div>
+  <div class="container hero-grid">
+    <div>
+      <span class="hero-pill"><span class="hero-dot" id="heroDot"></span><span id="heroStatusText"></span></span>
+      <h1 class="hero-title">Designing websites that businesses are proud to share.</h1>
+      <p class="hero-copy">I create modern, high-performance websites that combine clean design, seamless user experiences, and lasting first impressions.</p>
+      <div class="hero-ctas">
+        <button type="button" class="btn btn-primary" id="viewWorkBtn">View My Work</button>
+        <button type="button" class="btn btn-glass" id="heroContactBtn">Start a Project</button>
+      </div>
+      <div class="hero-facts">
+        <div class="hero-fact"><strong>3 live builds</strong><span>Shipped end to end</span></div>
+        <div class="hero-fact"><strong>24–48 hrs</strong><span>Typical first reply</span></div>
+        <div class="hero-fact"><strong>Nairobi, KE</strong><span>Working worldwide</span></div>
+      </div>
+    </div>
+    <div class="hero-mock-wrap">
+      <div class="hero-tilt" id="heroTilt">
+        <div class="hero-mock">
+          <div class="hero-mock-dots"><span></span><span></span><span></span></div>
+          <div class="hero-preview" id="heroPreview">
+            <div class="hero-fallback" id="heroFallback">
+              <div class="hero-monogram" id="heroMonogram">GM</div>
+              <strong id="heroFallbackTitle">Gerry Mwai</strong>
+              <span id="heroFallbackUrl">Portfolio</span>
+            </div>
+          </div>
+        </div>
+        <div class="hero-badge" id="heroBadge">● Featured project</div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-cue">
+    <span>Scroll</span>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+</section>
+
+<section id="work" class="section container">
+  <div data-reveal>
+    <span class="eyebrow">Selected Work</span>
+    <h2 class="section-title">Featured Projects</h2>
+    <p class="section-lead">Real production builds — designed, developed and deployed end to end.</p>
+  </div>
+  <div id="projectsList"></div>
+</section>
+
+<section id="services" class="section section-alt">
+  <div class="container">
+    <div data-reveal>
+      <span class="eyebrow">What I Offer</span>
+      <h2 class="section-title">Services</h2>
+      <p class="section-lead">Four ways I help businesses show up properly online.</p>
+    </div>
+    <div class="services-grid">
+      <div class="card service-card" data-reveal><h3>Business Websites</h3><p>Full multi-page sites built to represent a company with clarity and credibility.</p></div>
+      <div class="card service-card" data-reveal><h3>Landing Pages</h3><p>Focused, high-converting single pages for products, campaigns, and launches.</p></div>
+      <div class="card service-card" data-reveal><h3>Website Redesign</h3><p>Modernizing an existing site — faster, cleaner, and easier to use.</p></div>
+      <div class="card service-card" data-reveal><h3>Maintenance</h3><p>Ongoing updates, fixes, and performance care after launch.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section container">
+  <div data-reveal>
+    <span class="eyebrow">How I Work</span>
+    <h2 class="section-title" style="margin-bottom:56px">Process</h2>
+  </div>
+  <div class="timeline" id="timeline">
+    <div class="timeline-track"></div>
+    <div class="timeline-fill" id="timelineFill"></div>
+    <div class="timeline-step" data-reveal><span class="timeline-dot"></span><span class="step-num">01</span><h3>Discover</h3><p>Understanding the business, the audience, and what the site needs to achieve.</p></div>
+    <div class="timeline-step" data-reveal><span class="timeline-dot"></span><span class="step-num">02</span><h3>Design</h3><p>Wireframes and visual design focused on clarity and first impression.</p></div>
+    <div class="timeline-step" data-reveal><span class="timeline-dot"></span><span class="step-num">03</span><h3>Develop</h3><p>Building a fast, responsive site with clean, maintainable code.</p></div>
+    <div class="timeline-step" data-reveal><span class="timeline-dot"></span><span class="step-num">04</span><h3>Launch</h3><p>Testing, deployment, and handover — ready for real visitors.</p></div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <div data-reveal>
+      <span class="eyebrow">Toolkit</span>
+      <h2 class="section-title" style="margin-bottom:40px">Technologies</h2>
+    </div>
+    <div class="tech-row" id="techRow" data-reveal></div>
+  </div>
+</section>
+
+<section id="about" class="section container">
+  <div class="about-grid">
+    <div data-reveal>
+      <span class="eyebrow">About Gerry</span>
+      <h2 class="about-title">Designing with purpose, not just pixels.</h2>
+      <p class="about-copy">Based in Nairobi, Kenya, I build modern websites for businesses that want to look credible online and actually convert visitors into customers.</p>
+      <p class="about-copy">My focus stays on three things: performance, responsiveness, and a design that still looks right five years from now.</p>
+    </div>
+    <div class="info-cards">
+      <div class="card info-card" data-reveal><p>Available for Freelance Work</p><p>Currently taking on new projects.</p></div>
+      <div class="card info-card" data-reveal><p>Fast Response</p><p>Replies within 24–48 hours.</p></div>
+      <div class="card info-card" data-reveal><p>Modern Web Design</p><p>Clean, current interfaces built with intent.</p></div>
+      <div class="card info-card" data-reveal><p>Responsive Development</p><p>Every build works well on any screen.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" id="statsSection">
+  <div class="container">
+    <div data-reveal><span class="eyebrow">Why Work With Me</span></div>
+    <div class="stats-grid" data-reveal>
+      <div><p class="stat-value" data-count="2" data-suffix="">0</p><p class="stat-label">Professional Projects Completed</p></div>
+      <div><p class="stat-value" data-count="100" data-suffix="%">0%</p><p class="stat-label">Responsive &amp; Mobile-First</p></div>
+      <div><p class="stat-value">24–48 Hrs</p><p class="stat-label">Typical Initial Response Time</p></div>
+      <div><p class="stat-value" id="statAvailable">Available</p><p class="stat-label">For New Projects</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="contact-glow"></div>
+  <div class="container contact-grid" data-reveal>
+    <div>
+      <h2 class="contact-title">Let's build something exceptional.</h2>
+      <p class="contact-lead">Tell me what you need — tap a couple of options and your WhatsApp message writes itself.</p>
+      <p class="chip-label">What you need</p>
+      <div class="chip-row" id="typeChips"></div>
+      <p class="chip-label">Timeline</p>
+      <div class="chip-row" id="whenChips"></div>
+      <div class="msg-preview"><p>Message preview</p><p id="msgPreviewText"></p></div>
+      <div class="contact-actions">
+        <a href="#" target="_blank" rel="noopener" class="btn btn-wa" id="waComposedLink">
+          <img src="assets/images/icons/whatsapp.svg" width="17" height="17" alt=""> Chat on WhatsApp
+        </a>
+        <button type="button" class="btn btn-ghost-cta" id="copyEmailBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>
+          Copy email
+        </button>
+      </div>
+    </div>
+    <div class="contact-card">
+      <p>Direct lines</p>
+      <div class="contact-row"><span>WhatsApp</span><span>+254 740 160 127</span></div>
+      <div class="contact-row"><span>Email</span><span>mwaicreates@gmail.com</span></div>
+      <div class="contact-row"><span>Based in</span><span>Nairobi, Kenya</span></div>
+      <div class="contact-status"><span class="hero-dot" id="heroDot2"></span><span id="heroStatusText2"></span></div>
+    </div>
+  </div>
+</section>
+
+<footer class="container site-footer">
+  <div class="brand"><p>Gerry Mwai</p><p>Web Designer &amp; Developer</p></div>
+  <a href="https://github.com/mwaicreate-sys" target="_blank" rel="noopener" class="gh">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 19 4.77 5.07 5.07 0 0 0 18.91.5S17.73.14 15 2a13.38 13.38 0 0 0-7 0C5.27.14 4.09.5 4.09.5A5.07 5.07 0 0 0 4 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 8 18.13V22"/></svg>
+    GitHub
+  </a>
+  <div class="footer-right">
+    <button type="button" id="footerTopBtn">Back to top ↑</button>
+    <p>© 2026 Gerry Mwai. All rights reserved.</p>
+  </div>
+</footer>
+
+<div class="fab-stack">
+  <div class="wa-panel" id="waPanel">
+    <div class="wa-panel-head">
+      <span class="ic"><img src="assets/images/icons/whatsapp.svg" width="17" height="17" alt="" style="filter:invert(1)"></span>
+      <div><p>Chat with Gerry</p><p>Replies in 24–48 hrs</p></div>
+    </div>
+    <p class="wa-panel-sub">Pick a starter message</p>
+    <div class="wa-panel-list" id="waStarterList"></div>
+  </div>
+  <button type="button" class="fab-top" id="backToTopBtn" aria-label="Back to top">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+  </button>
+  <button type="button" class="wa-fab" id="waFabBtn" aria-label="Open WhatsApp chat options">
+    <img src="assets/images/icons/whatsapp.svg" width="22" height="22" alt="" style="filter:invert(1)">
+  </button>
+</div>
+
+<script src="assets/js/projects.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
