@@ -195,7 +195,7 @@
       card.innerHTML =
         '<div class="project-grid">' +
           '<div class="project-media">' +
-            (img ? '<img src="' + img + '" alt="' + escapeHtml(p.name) + ' preview">' :
+            (img ? '<img src="' + escapeHtml(img) + '" alt="' + escapeHtml(p.name) + ' preview">' :
               '<div class="hero-fallback"><div class="hero-monogram">' + GMProjects.initials(p.name) + '</div><strong>' + escapeHtml(p.name) + '</strong><span>' + escapeHtml(GMProjects.urlLabel(p.liveUrl)) + '</span></div>') +
           '</div>' +
           '<div>' +

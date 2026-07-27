@@ -31,7 +31,7 @@
       description: 'A full clinic website — services, doctors, appointment booking, and WhatsApp contact, built for trust and clarity.',
       technologies: 'HTML, CSS, JavaScript, Vercel', liveUrl: 'https://zuhri-medicare.vercel.app/', githubUrl: '', caseStudyUrl: '',
       status: 'Live', featured: true, visible: true, order: 1,
-      thumbnail: null, thumbnailCrop: freshCrop(),
+      thumbnail: 'assets/images/projects/zuhri-medicare.webp', thumbnailCrop: freshCrop(),
       screenshots: [null, null, null, null], screenshotCrops: [freshCrop(), freshCrop(), freshCrop(), freshCrop()],
       displayImageKey: '', createdAt: 1735689600000, updatedAt: 1735689600000
     },
@@ -40,7 +40,7 @@
       description: 'A full business website for an automotive dealership — inventory showcase, service booking, and a fast, mobile-first build.',
       technologies: 'HTML, CSS, JavaScript, Vercel', liveUrl: 'https://abc-motors-bice.vercel.app', githubUrl: '', caseStudyUrl: '',
       status: 'Live', featured: false, visible: true, order: 2,
-      thumbnail: null, thumbnailCrop: freshCrop(),
+      thumbnail: 'assets/images/projects/abc-motors.webp', thumbnailCrop: freshCrop(),
       screenshots: [null, null, null, null], screenshotCrops: [freshCrop(), freshCrop(), freshCrop(), freshCrop()],
       displayImageKey: '', createdAt: 1735776000000, updatedAt: 1735776000000
     }
