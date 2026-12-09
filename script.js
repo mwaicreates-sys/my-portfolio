@@ -1,4 +1,12 @@
 (() => {
+  const fontPreload = document.querySelector("link[data-site-fonts]");
+  if (fontPreload) {
+    const fontStylesheet = document.createElement("link");
+    fontStylesheet.rel = "stylesheet";
+    fontStylesheet.href = fontPreload.href;
+    document.head.append(fontStylesheet);
+  }
+
   const phraseElement = document.querySelector(".capability");
   const capabilityWindow = document.querySelector(".capability-window");
   const phrases = [
@@ -860,6 +868,11 @@
 
   if (spotifyToggle && spotifyPopover) {
     const setSpotifyOpen = (open, restoreFocus = false) => {
+      const player = spotifyPopover.querySelector("iframe");
+      if (open && player?.dataset.src && !player.hasAttribute("src")) {
+        player.src = player.dataset.src;
+        delete player.dataset.src;
+      }
       spotifyToggle.setAttribute("aria-expanded", String(open));
       spotifyToggle.setAttribute("aria-label", open ? "Close Spotify player" : "Open Spotify player");
       spotifyPopover.setAttribute("aria-hidden", String(!open));
