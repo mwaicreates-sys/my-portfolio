@@ -990,6 +990,7 @@
     const prototypeName = profileDialog.querySelector("#prototype-current-name");
     const prototypeIndex = profileDialog.querySelector("#prototype-current-index");
     const prototypePlayButton = profileDialog.querySelector("[data-prototype-play]");
+    const prototypeReplayButton = profileDialog.querySelector("[data-prototype-replay]");
     let prototypeInterval = null;
     const stopPrototypePlayback = () => {
       window.clearInterval(prototypeInterval);
@@ -1343,6 +1344,14 @@
       cycleBrushPalette();
     });
 
+    const replayPrototypeDemo = (panel) => {
+      if (!panel) return;
+      window.clearTimeout(panel.previewDemoTimer);
+      panel.classList.remove("is-demoing");
+      void panel.offsetWidth;
+      panel.classList.add("is-demoing");
+      panel.previewDemoTimer = window.setTimeout(() => panel.classList.remove("is-demoing"), 3200);
+    };
     const selectAboutCapability = (button, automatic = false) => {
       if (!automatic) stopPrototypePlayback();
       aboutCapabilities.forEach((item) => {
@@ -1354,6 +1363,7 @@
       const prototype = button.dataset.prototype;
       const panel = prototypePanels.find((item) => item.dataset.prototypePanel === prototype);
       prototypePanels.forEach((item) => { item.hidden = item !== panel; });
+      replayPrototypeDemo(panel);
       if (prototypeStage) {
         if (!button.id && prototype) button.id = `capability-tab-${prototype}`;
         if (prototype) prototypeStage.setAttribute("aria-labelledby", button.id);
@@ -1394,6 +1404,10 @@
         const activeIndex = Math.max(0, aboutCapabilities.findIndex((item) => item.getAttribute("aria-selected") === "true"));
         selectAboutCapability(aboutCapabilities[(activeIndex + 1) % aboutCapabilities.length], true);
       }, 3600);
+    });
+    prototypeReplayButton?.addEventListener("click", () => {
+      const activePanel = prototypePanels.find((panel) => !panel.hidden);
+      replayPrototypeDemo(activePanel);
     });
     profileDialog.addEventListener("close", stopPrototypePlayback);
 

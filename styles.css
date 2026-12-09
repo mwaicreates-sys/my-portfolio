@@ -7135,3 +7135,95 @@ body[data-active-view="about"] .site-header {
   .about-capability-grid > .about-capability,
   .about-capability-grid > .about-capability::before { transition: none; }
 }
+
+/* Prototype demos replay when a tab is selected or the visitor taps Replay. */
+.prototype-replay { padding: 6px 10px; border: 1px solid rgba(37,51,67,.14); border-radius: 999px; background: rgba(255,255,255,.78); color: #38495A; font: 9px var(--font-sans); cursor: pointer; transition: transform 150ms ease,background 150ms ease,border-color 150ms ease; }
+.prototype-replay:hover { transform: translateY(-1px); border-color: rgba(49,92,168,.32); background: white; }
+.prototype-replay:focus-visible { outline: 2px solid #315CA8; outline-offset: 2px; }
+.website-concept.is-demoing .site-copy > * { animation: preview-copy-in 520ms cubic-bezier(.2,.8,.2,1) both; }
+.website-concept.is-demoing .site-copy > :nth-child(2) { animation-delay: 90ms; }
+.website-concept.is-demoing .site-copy > :nth-child(3) { animation-delay: 180ms; }
+.website-concept.is-demoing .site-shop { animation-delay: 270ms; }
+.website-concept.is-demoing .site-art { animation: preview-art-in 720ms cubic-bezier(.2,.8,.2,1) both; }
+.website-concept.is-demoing .site-sun { animation: preview-sun-pulse 1.4s ease-in-out 180ms both; }
+.website-concept.is-demoing .site-vase { animation: preview-vase-rise 760ms cubic-bezier(.18,.75,.25,1) 120ms both; }
+.store-concept.is-demoing .inventory-row { animation: preview-copy-in 480ms cubic-bezier(.2,.8,.2,1) both; }
+.store-concept.is-demoing .inventory-row:nth-child(2) { animation-delay: 80ms; }
+.store-concept.is-demoing .inventory-row:nth-child(3) { animation-delay: 160ms; }
+.store-concept.is-demoing .inventory-row:nth-child(4) { animation-delay: 240ms; }
+.store-concept.is-demoing .shop-feature-art svg { animation: preview-product-float 1.5s cubic-bezier(.35,0,.2,1) 150ms both; }
+.store-concept.is-demoing .shop-add { animation: preview-button-pulse 1.2s ease-in-out 700ms both; }
+.payment-concept.is-demoing .saas-stats article { animation: preview-copy-in 500ms cubic-bezier(.2,.8,.2,1) both; }
+.payment-concept.is-demoing .saas-stats article:nth-child(2) { animation-delay: 100ms; }
+.payment-concept.is-demoing .saas-stats article:nth-child(3) { animation-delay: 200ms; }
+.payment-concept.is-demoing .saas-chart-line { animation: preview-chart-draw 1.1s ease-out 220ms both; }
+.payment-concept.is-demoing .saas-invoice-card { animation: preview-card-focus 1.1s ease-in-out 700ms both; }
+.identity-concept { color: #363C34; }
+.identity-artboard { padding: 23px 27px; }
+.identity-art-top,.identity-art-bottom { font-size: 9px; }
+.identity-main { align-items: center; gap: clamp(24px,5vw,72px); }
+.identity-logo-lockup { gap: 21px; }
+.identity-concept-mark { width: 70px; height: 76px; border-radius: 17px; }
+.identity-logo-lockup small,.identity-type-block > span { font-size: 9px; }
+.identity-logo-lockup h3 { font-size: clamp(38px,5vw,62px); }
+.identity-type-block strong { font-size: clamp(43px,5vw,60px); }
+.identity-type-block small { font-size: 9px; }
+.identity-palette { gap: 8px; }
+.identity-palette span { width: 30px; height: 30px; }
+.identity-palette-control { gap: 12px; font-size: 8px; }
+.identity-palette-buttons { gap: 7px; }
+.identity-palette-buttons button { width: 20px; height: 20px; }
+.identity-margin-note { font-size: 8px; }
+.identity-margin-note b { font-size: 52px; }
+.identity-margin-note small { font-size: 11px; }
+.identity-concept.is-demoing .identity-concept-mark { animation: preview-mark-turn 720ms cubic-bezier(.2,.8,.2,1) both; }
+.identity-concept.is-demoing .identity-logo-lockup h3 { animation: preview-copy-in 600ms ease-out 130ms both; }
+.identity-concept.is-demoing .identity-type-block strong { animation: preview-copy-in 620ms ease-out 240ms both; }
+.identity-concept.is-demoing .identity-palette span[data-identity-swatch] { animation: preview-swatch-pop 450ms cubic-bezier(.2,.8,.2,1) both; }
+.identity-concept.is-demoing .identity-palette span[data-identity-swatch]:nth-child(2) { animation-delay: 90ms; }
+.identity-concept.is-demoing .identity-palette span[data-identity-swatch]:nth-child(3) { animation-delay: 180ms; }
+.identity-concept.is-demoing .identity-palette span[data-identity-swatch]:nth-child(4) { animation-delay: 270ms; }
+.identity-concept.is-demoing .identity-palette span[data-identity-swatch]:nth-child(5) { animation-delay: 360ms; }
+.wallet-concept.is-demoing .wallet-phone { animation: preview-phone-in 650ms cubic-bezier(.18,.75,.25,1) both; }
+.wallet-concept.is-demoing .wallet-balance { animation: preview-card-focus 1.1s ease-in-out 450ms both; }
+.wallet-concept.is-demoing .wallet-actions button i { animation: preview-swatch-pop 420ms cubic-bezier(.2,.8,.2,1) both; }
+.wallet-concept.is-demoing .wallet-actions button:nth-child(2) i { animation-delay: 90ms; }
+.wallet-concept.is-demoing .wallet-actions button:nth-child(3) i { animation-delay: 180ms; }
+.wallet-concept.is-demoing .wallet-actions button:nth-child(4) i { animation-delay: 270ms; }
+.ads-concept.is-demoing .ads-metrics article { animation: preview-copy-in 500ms cubic-bezier(.2,.8,.2,1) both; }
+.ads-concept.is-demoing .ads-metrics article:nth-child(2) { animation-delay: 100ms; }
+.ads-concept.is-demoing .ads-metrics article:nth-child(3) { animation-delay: 200ms; }
+.ads-concept.is-demoing .ads-line { animation: preview-chart-draw 1.2s ease-out 260ms both; }
+.ads-concept.is-demoing .ads-date-toggle { animation: preview-button-pulse 1.1s ease-in-out 700ms both; }
+@keyframes preview-copy-in { from { opacity: 0; transform: translateY(9px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes preview-art-in { from { opacity: .55; transform: translateY(12px) scale(.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes preview-sun-pulse { 50% { transform: scale(1.13); box-shadow: 0 0 0 19px rgba(234,205,137,.2); } }
+@keyframes preview-vase-rise { from { transform: translateY(13px) rotate(-5deg); } to { transform: translateY(0) rotate(0); } }
+@keyframes preview-product-float { 35% { transform: translateY(-9px) rotate(-3deg); } 70% { transform: translateY(2px) rotate(1deg); } }
+@keyframes preview-button-pulse { 35% { transform: translateY(-2px) scale(1.035); box-shadow: 0 0 0 5px rgba(49,92,168,.12); } }
+@keyframes preview-chart-draw { from { stroke-dasharray: 0 1000; } to { stroke-dasharray: 1000 0; } }
+@keyframes preview-card-focus { 40% { transform: translateY(-3px); box-shadow: 0 9px 22px rgba(44,71,60,.16); } }
+@keyframes preview-mark-turn { 45% { transform: rotate(-8deg) scale(1.08); } 75% { transform: rotate(3deg) scale(.98); } }
+@keyframes preview-swatch-pop { 45% { transform: scale(1.2); } }
+@keyframes preview-phone-in { from { opacity: .5; transform: translateY(13px) rotate(2deg); } to { opacity: 1; transform: translateY(0) rotate(0); } }
+@media (max-width: 800px) {
+  .identity-artboard { padding: 18px; }
+  .identity-main { gap: 18px; }
+  .identity-concept-mark { width: 56px; height: 62px; }
+  .identity-logo-lockup h3 { font-size: clamp(34px,6vw,50px); }
+  .identity-type-block strong { font-size: clamp(36px,6vw,48px); }
+}
+@media (max-width: 560px) {
+  .prototype-replay { padding: 6px 7px; font-size: 7px; }
+  .identity-artboard { min-height: 330px; padding: 15px; }
+  .identity-art-top,.identity-art-bottom { font-size: 7px; }
+  .identity-main { align-items: flex-start; flex-direction: column; justify-content: center; gap: 18px; }
+  .identity-concept-mark { width: 42px; height: 46px; }
+  .identity-logo-lockup h3 { font-size: 36px; }
+  .identity-type-block strong { font-size: 35px; }
+  .identity-palette span { width: 19px; height: 19px; }
+  .identity-palette-control { font-size: 6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .prototype-panel.is-demoing * { animation-duration: .01ms !important; animation-delay: 0ms !important; }
+}
