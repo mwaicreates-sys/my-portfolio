@@ -375,7 +375,7 @@
         first.right > second.left - gap &&
         first.top < second.bottom + gap &&
         first.bottom > second.top - gap;
-      const blockerRects = () => blockers.flatMap((target) => {
+      const fixedBlockers = blockers.flatMap((target) => {
         if (target.matches(".hero-title")) {
           return Array.from(target.querySelectorAll(".home-headline-line")).flatMap((line) => {
             const range = document.createRange();
@@ -387,6 +387,7 @@
         }
         return [{ rect: target.getBoundingClientRect(), gap: 12 }];
       });
+      const fixedStickerRects = stickerTargets.map((target) => ({ rect: target.getBoundingClientRect(), gap: 32 }));
       const canPlace = (candidate) => {
         if (
           candidate.left < safeBounds.left ||
@@ -394,15 +395,12 @@
           candidate.top < safeBounds.top ||
           candidate.bottom > safeBounds.bottom
         ) return false;
-        if (stickerTargets.some((other) => expandedOverlap(candidate, other.getBoundingClientRect(), 32))) return false;
-        return !blockerRects().some(({ rect: otherRect, gap }) => expandedOverlap(candidate, otherRect, gap));
+        return ![...fixedStickerRects, ...fixedBlockers].some(({ rect: otherRect, gap }) => expandedOverlap(candidate, otherRect, gap));
       };
 
       for (let pass = 0; pass < 12; pass += 1) {
-        const collision = [
-          ...stickerTargets.map((target) => ({ rect: target.getBoundingClientRect(), gap: 32 })),
-          ...blockerRects()
-        ].find(({ rect: otherRect, gap }) => expandedOverlap(rect, otherRect, gap));
+        const collision = [...fixedStickerRects, ...fixedBlockers]
+          .find(({ rect: otherRect, gap }) => expandedOverlap(rect, otherRect, gap));
         if (!collision) break;
         const { rect: otherRect, gap } = collision;
         const candidates = [
@@ -433,26 +431,28 @@
       }
 
       if (!canPlace(rect)) {
+        const maxRadius = Math.max(safeBounds.right - safeBounds.left, safeBounds.bottom - safeBounds.top);
         let nearest = null;
-        const step = 16;
-        for (let top = safeBounds.top; top + rect.height <= safeBounds.bottom; top += step) {
-          for (let left = safeBounds.left; left + rect.width <= safeBounds.right; left += step) {
+        for (let radius = 24; radius <= maxRadius && !nearest; radius += 24) {
+          const offsets = [
+            [radius, 0], [0, radius], [-radius, 0], [0, -radius],
+            [radius, radius], [-radius, radius], [radius, -radius], [-radius, -radius]
+          ];
+          for (const [offsetX, offsetY] of offsets) {
             const candidate = {
-              left,
-              right: left + rect.width,
-              top,
-              bottom: top + rect.height,
+              left: rect.left + offsetX,
+              right: rect.right + offsetX,
+              top: rect.top + offsetY,
+              bottom: rect.bottom + offsetY,
               width: rect.width,
               height: rect.height
             };
-            if (!canPlace(candidate)) continue;
-            const distance = Math.hypot(candidate.left - rect.left, candidate.top - rect.top);
-            if (!nearest || distance < nearest.distance) nearest = { candidate, distance };
+            if (canPlace(candidate)) { nearest = candidate; break; }
           }
         }
         if (nearest) {
-          dragX += nearest.candidate.left - rect.left;
-          dragY += nearest.candidate.top - rect.top;
+          dragX += nearest.left - rect.left;
+          dragY += nearest.top - rect.top;
           element.style.setProperty("--drag-x", `${dragX}px`);
           element.style.setProperty("--drag-y", `${dragY}px`);
         } else {
@@ -484,30 +484,19 @@
 
     const stickerLayout = () => window.innerWidth <= 768 ? "mobile" : window.innerWidth < 1100 ? "tablet" : "desktop";
     let activeStickerLayout = stickerLayout();
-    let activeStickerViewportWidth = window.innerWidth;
     const placeStickersSafely = () => {
       if (activeDrag) return;
       const currentLayout = stickerLayout();
-      const currentWidth = window.innerWidth;
-      if (currentLayout !== activeStickerLayout || (currentLayout !== "desktop" && currentWidth !== activeStickerViewportWidth)) {
+      if (currentLayout !== activeStickerLayout) {
         hero.querySelectorAll(".sticker, .spotify-sticker").forEach((sticker) => {
           sticker.style.removeProperty("--drag-x");
           sticker.style.removeProperty("--drag-y");
         });
         activeStickerLayout = currentLayout;
       }
-      activeStickerViewportWidth = currentWidth;
-      if (currentLayout !== "desktop") return;
-      requestAnimationFrame(() => {
-        if (activeDrag) return;
-        hero.querySelectorAll(".sticker, .spotify-sticker").forEach((sticker) => {
-          if (getComputedStyle(sticker).display !== "none") enforceStickerCollision(sticker);
-        });
-      });
+      activeStickerLayout = currentLayout;
     };
-    window.addEventListener("load", placeStickersSafely);
     window.addEventListener("resize", placeStickersSafely, { passive: true });
-    if (document.fonts?.ready) document.fonts.ready.then(placeStickersSafely);
 
     const topTicks = document.querySelector(".canvas-ruler-top .ruler-ticks");
     const leftTicks = document.querySelector(".canvas-ruler-left .ruler-ticks");
