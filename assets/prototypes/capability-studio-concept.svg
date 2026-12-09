@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="960" viewBox="0 0 1440 960" role="img" aria-labelledby="title desc">
+  <title id="title">A few things I make — interactive prototype concept</title>
+  <desc id="desc">A shared design studio preview showing a polished wallet app concept with six selectable creative disciplines beneath it.</desc>
+  <defs>
+    <linearGradient id="canvas" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FBFAF7"/><stop offset="1" stop-color="#F1F2F4"/></linearGradient>
+    <linearGradient id="wallet" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#242737"/><stop offset="1" stop-color="#51486E"/></linearGradient>
+    <linearGradient id="lavender" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F5F0FF"/><stop offset="1" stop-color="#E9E2FA"/></linearGradient>
+    <linearGradient id="chart" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#B8F36B" stop-opacity=".25"/><stop offset="1" stop-color="#B8F36B" stop-opacity="0"/></linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="18" stdDeviation="22" flood-color="#25364A" flood-opacity=".12"/></filter>
+  </defs>
+  <rect width="1440" height="960" fill="url(#canvas)"/>
+  <g fill="#D9DEE3" opacity=".58"><circle cx="44" cy="48" r="2"/><circle cx="84" cy="48" r="2"/><circle cx="124" cy="48" r="2"/><circle cx="164" cy="48" r="2"/><circle cx="204" cy="48" r="2"/><circle cx="244" cy="48" r="2"/><circle cx="284" cy="48" r="2"/><circle cx="324" cy="48" r="2"/><circle cx="364" cy="48" r="2"/><circle cx="404" cy="48" r="2"/><circle cx="444" cy="48" r="2"/><circle cx="484" cy="48" r="2"/><circle cx="524" cy="48" r="2"/><circle cx="564" cy="48" r="2"/><circle cx="604" cy="48" r="2"/><circle cx="644" cy="48" r="2"/><circle cx="684" cy="48" r="2"/><circle cx="724" cy="48" r="2"/><circle cx="764" cy="48" r="2"/><circle cx="804" cy="48" r="2"/><circle cx="844" cy="48" r="2"/><circle cx="884" cy="48" r="2"/><circle cx="924" cy="48" r="2"/><circle cx="964" cy="48" r="2"/><circle cx="1004" cy="48" r="2"/><circle cx="1044" cy="48" r="2"/><circle cx="1084" cy="48" r="2"/><circle cx="1124" cy="48" r="2"/><circle cx="1164" cy="48" r="2"/><circle cx="1204" cy="48" r="2"/><circle cx="1244" cy="48" r="2"/><circle cx="1284" cy="48" r="2"/><circle cx="1324" cy="48" r="2"/><circle cx="1364" cy="48" r="2"/></g>
+  <text x="74" y="105" fill="#6F7C8A" font-family="Arial,sans-serif" font-size="13" letter-spacing="3">GERRY MWAI  /  INTERACTIVE STUDIO</text>
+  <text x="74" y="162" fill="#202D3C" font-family="Georgia,serif" font-size="42">A few things I make</text>
+  <text x="74" y="193" fill="#758191" font-family="Arial,sans-serif" font-size="15">One live preview. Six different ideas. Pick one and play.</text>
+  <g filter="url(#shadow)">
+    <rect x="74" y="226" width="1292" height="596" rx="24" fill="#E7EAED"/>
+    <rect x="91" y="244" width="1258" height="555" rx="15" fill="#FFFFFF"/>
+  </g>
+  <circle cx="119" cy="269" r="5" fill="#F47A6B"/><circle cx="138" cy="269" r="5" fill="#F3BD5B"/><circle cx="157" cy="269" r="5" fill="#58BD83"/>
+  <text x="196" y="273" fill="#8A95A2" font-family="Arial,sans-serif" font-size="11" letter-spacing="2">05 / 06</text>
+  <text x="282" y="273" fill="#596779" font-family="Arial,sans-serif" font-size="11" letter-spacing="2">GERRY MWAI</text>
+  <text x="398" y="273" fill="#AEB6BE" font-family="Arial,sans-serif" font-size="11">/</text>
+  <text x="419" y="273" fill="#293746" font-family="Arial,sans-serif" font-size="11" letter-spacing="2">CREATIVE APPS</text>
+  <circle cx="1177" cy="269" r="4" fill="#39A671"/><text x="1190" y="273" fill="#667687" font-family="Arial,sans-serif" font-size="10" letter-spacing="1.5">LIVE PREVIEW</text>
+  <rect x="92" y="292" width="1256" height="488" rx="0 0 14 14" fill="url(#lavender)"/>
+  <text x="153" y="354" fill="#887DA4" font-family="Arial,sans-serif" font-size="11" letter-spacing="2">A CALMER WAY TO SEE THE WHOLE PICTURE</text>
+  <text x="153" y="400" fill="#38334B" font-family="Georgia,serif" font-size="34">Money, in a better light.</text>
+  <text x="153" y="429" fill="#827C91" font-family="Arial,sans-serif" font-size="14">A wallet app concept with room to breathe.</text>
+  <g filter="url(#shadow)">
+    <rect x="818" y="316" width="277" height="428" rx="40" fill="#22242B"/>
+    <rect x="829" y="327" width="255" height="406" rx="32" fill="#FCFBFF"/>
+  </g>
+  <rect x="914" y="330" width="84" height="18" rx="0 0 12 12" fill="#22242B"/>
+  <text x="850" y="369" fill="#767782" font-family="Arial,sans-serif" font-size="10">9:41</text><text x="1046" y="369" fill="#767782" font-family="Arial,sans-serif" font-size="10">•••</text>
+  <text x="850" y="401" fill="#A0A0AA" font-family="Arial,sans-serif" font-size="9" letter-spacing="1.5">MONDAY, JUNE 17</text>
+  <text x="850" y="431" fill="#30313A" font-family="Georgia,serif" font-size="21">Good morning, Alexandra ✳</text>
+  <rect x="848" y="450" width="217" height="121" rx="16" fill="url(#wallet)"/>
+  <text x="865" y="474" fill="#CBC7DA" font-family="Arial,sans-serif" font-size="8" letter-spacing="1.3">TOTAL BALANCE  ⌁</text>
+  <text x="865" y="511" fill="#FFFFFF" font-family="Arial,sans-serif" font-size="27" font-weight="500">$12,840</text><text x="991" y="511" fill="#C8C3D6" font-family="Arial,sans-serif" font-size="14">.50</text>
+  <text x="865" y="533" fill="#C9F07E" font-family="Arial,sans-serif" font-size="9">↗ 8.2%</text><text x="912" y="533" fill="#C4C0CF" font-family="Arial,sans-serif" font-size="9">this month</text>
+  <path d="M850 560 C874 558 873 539 897 544 S925 560 944 548 970 528 988 539 1018 557 1031 545 1050 534 1064 530" fill="none" stroke="#B8F36B" stroke-width="2"/>
+  <g font-family="Arial,sans-serif" font-size="9" text-anchor="middle"><circle cx="875" cy="603" r="17" fill="#EEE9FA"/><text x="875" y="607" fill="#7959D8">↗</text><circle cx="932" cy="603" r="17" fill="#EEE9FA"/><text x="932" y="607" fill="#7959D8">↓</text><circle cx="989" cy="603" r="17" fill="#EEE9FA"/><text x="989" y="607" fill="#7959D8">▤</text><circle cx="1046" cy="603" r="17" fill="#EEE9FA"/><text x="1046" y="607" fill="#7959D8">···</text></g>
+  <text x="850" y="646" fill="#444650" font-family="Arial,sans-serif" font-size="11" font-weight="bold">Recent activity</text>
+  <circle cx="865" cy="673" r="12" fill="#F1E9E4"/><text x="861" y="677" fill="#A9684F" font-family="Arial,sans-serif" font-size="9">M</text><text x="886" y="671" fill="#4A4B55" font-family="Arial,sans-serif" font-size="9">Maison Kitsuné</text><text x="1018" y="671" fill="#4A4B55" font-family="Arial,sans-serif" font-size="9">−$86</text>
+  <circle cx="865" cy="706" r="12" fill="#E5F2E7"/><text x="861" y="710" fill="#378151" font-family="Arial,sans-serif" font-size="9">↗</text><text x="886" y="704" fill="#4A4B55" font-family="Arial,sans-serif" font-size="9">Salary</text><text x="1018" y="704" fill="#378151" font-family="Arial,sans-serif" font-size="9">+$3,200</text>
+  <g fill="#7D7693" font-family="Arial,sans-serif"><text x="154" y="536" font-size="12" letter-spacing="1.8">PICK A DIRECTION</text><text x="154" y="562" font-size="14">The same stage becomes a new prototype</text><text x="154" y="583" font-size="14">with each selection.</text></g>
+  <path d="M545 470 C624 470 665 472 742 472" fill="none" stroke="#B1A5D4" stroke-width="2" stroke-dasharray="4 7"/><circle cx="545" cy="470" r="5" fill="#FFFFFF" stroke="#9C8AC9" stroke-width="2"/><circle cx="742" cy="472" r="5" fill="#FFFFFF" stroke="#9C8AC9" stroke-width="2"/>
+  <g font-family="Arial,sans-serif">
+    <g transform="translate(92 846)"><rect width="196" height="70" rx="13" fill="#FFFFFF" stroke="#D9DFE5"/><rect x="12" y="18" width="34" height="34" rx="10" fill="#E8EEF9"/><text x="22" y="40" fill="#315CA8" font-size="12">01</text><text x="57" y="33" fill="#293746" font-size="13" font-weight="bold">Websites</text><text x="57" y="49" fill="#828C99" font-size="9">Editorial digital worlds</text><text x="174" y="41" fill="#9BA5AF" font-size="14">↗</text></g>
+    <g transform="translate(303 846)"><rect width="196" height="70" rx="13" fill="#FFFFFF" stroke="#D9DFE5"/><rect x="12" y="18" width="34" height="34" rx="10" fill="#F9EAE4"/><text x="22" y="40" fill="#DE704D" font-size="12">02</text><text x="57" y="33" fill="#293746" font-size="13" font-weight="bold">Online stores</text><text x="57" y="49" fill="#828C99" font-size="9">Product to checkout</text><text x="174" y="41" fill="#9BA5AF" font-size="14">↗</text></g>
+    <g transform="translate(514 846)"><rect width="196" height="70" rx="13" fill="#FFFFFF" stroke="#D9DFE5"/><rect x="12" y="18" width="34" height="34" rx="10" fill="#E7F3EC"/><text x="22" y="40" fill="#2F9169" font-size="12">03</text><text x="57" y="33" fill="#293746" font-size="13" font-weight="bold">Business systems</text><text x="57" y="49" fill="#828C99" font-size="9">Clear, connected flows</text><text x="174" y="41" fill="#9BA5AF" font-size="14">↗</text></g>
+    <g transform="translate(725 846)"><rect width="196" height="70" rx="13" fill="#FFFFFF" stroke="#D9DFE5"/><rect x="12" y="18" width="34" height="34" rx="10" fill="#F8ECE6"/><text x="22" y="40" fill="#B56D4E" font-size="12">04</text><text x="57" y="33" fill="#293746" font-size="13" font-weight="bold">Visual identity</text><text x="57" y="49" fill="#828C99" font-size="9">Distinctive brand systems</text><text x="174" y="41" fill="#9BA5AF" font-size="14">↗</text></g>
+    <g transform="translate(936 846)"><rect width="196" height="70" rx="13" fill="#FFFFFF" stroke="#A992E0" stroke-width="2"/><rect x="12" y="18" width="34" height="34" rx="10" fill="#F0EBFC"/><text x="22" y="40" fill="#7959D6" font-size="12">05</text><text x="57" y="33" fill="#293746" font-size="13" font-weight="bold">Creative apps</text><text x="57" y="49" fill="#828C99" font-size="9">Useful ideas, made tangible</text><text x="174" y="41" fill="#7959D6" font-size="14">↗</text></g>
+    <g transform="translate(1147 846)"><rect width="196" height="70" rx="13" fill="#FFFFFF" stroke="#D9DFE5"/><rect x="12" y="18" width="34" height="34" rx="10" fill="#E9F2FC"/><text x="22" y="40" fill="#2479D2" font-size="12">06</text><text x="57" y="33" fill="#293746" font-size="13" font-weight="bold">Meta ads</text><text x="57" y="49" fill="#828C99" font-size="9">Creative backed by numbers</text><text x="174" y="41" fill="#9BA5AF" font-size="14">↗</text></g>
+  </g>
+</svg>
