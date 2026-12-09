@@ -7040,3 +7040,98 @@ body[data-active-view="about"] .site-header {
 @media (max-width: 560px) {
   .about-capability-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
+
+/* Capability picker: six miniature portfolio covers, each with its own art direction. */
+.about-capability-grid { gap: 11px; margin-top: 16px; }
+.about-capability-grid > .about-capability {
+  position: relative;
+  display: grid;
+  grid-template-rows: 54px auto;
+  align-content: start;
+  gap: 9px;
+  min-height: 101px;
+  padding: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(37,51,67,.09);
+  border-radius: 15px;
+  background: linear-gradient(155deg,#FFFFFF 8%,#F7F8F8 100%);
+  box-shadow: 0 4px 10px rgba(31,45,61,.045),inset 0 1px rgba(255,255,255,.95);
+}
+.about-capability-grid > .about-capability::before {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: 13px;
+  width: 24px;
+  height: 2px;
+  border-radius: 0 0 3px 3px;
+  background: var(--frame-accent);
+  content: "";
+  opacity: .8;
+  transform: none;
+  transition: width 180ms ease,opacity 180ms ease;
+}
+.about-capability-grid > .about-capability.is-active::before { width: 42px; height: 2px; opacity: 1; }
+.about-capability-grid > .about-capability > .capability-tab-visual {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 54px;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb,var(--frame-accent) 10%,white);
+  border-radius: 9px;
+  background: color-mix(in srgb,var(--frame-accent) 7%,white);
+  box-shadow: inset 0 1px rgba(255,255,255,.75);
+}
+.about-capability-grid .capability-tab-visual svg { display: block; width: 100%; height: 100%; overflow: hidden; }
+.about-capability-grid .capability-tab-index {
+  position: absolute;
+  z-index: 1;
+  top: 5px;
+  left: 6px;
+  padding: 2px 4px;
+  border: 1px solid rgba(255,255,255,.72);
+  border-radius: 4px;
+  background: rgba(255,255,255,.84);
+  color: var(--frame-accent);
+  font: 7px var(--font-mono);
+  backdrop-filter: blur(4px);
+}
+.about-capability-grid .capability-tab-arrow {
+  position: absolute;
+  top: 4px;
+  right: 5px;
+  margin: 0;
+  color: color-mix(in srgb,var(--frame-accent) 65%,white);
+  font: 10px var(--font-mono);
+}
+.about-capability-grid .capability-tab-copy { gap: 3px; padding: 0 2px 1px; }
+.about-capability-grid .capability-tab-copy b { color: #24344A; font-size: 10px; }
+.about-capability-grid .capability-tab-copy small { color: #7D8793; font-size: 7px; }
+.about-capability-grid > .about-capability:hover,
+.about-capability-grid > .about-capability:focus-visible {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb,var(--frame-accent) 38%,white);
+  box-shadow: 0 10px 20px rgba(30,44,60,.11),0 0 0 1px color-mix(in srgb,var(--frame-accent) 12%,transparent);
+}
+.about-capability-grid > .about-capability.is-active {
+  border-color: color-mix(in srgb,var(--frame-accent) 42%,white);
+  background: linear-gradient(155deg,#FFFFFF,#FBFCFD);
+  box-shadow: 0 0 0 2px color-mix(in srgb,var(--frame-accent) 13%,transparent),0 7px 15px rgba(30,44,60,.08);
+}
+.about-capability-grid > .about-capability:focus-visible { outline-color: var(--frame-accent); }
+@media (max-width: 800px) {
+  .about-capability-grid > .about-capability { grid-template-rows: 46px auto; min-height: 91px; }
+  .about-capability-grid > .about-capability > .capability-tab-visual { height: 46px; }
+}
+@media (max-width: 560px) {
+  .about-capability-grid { gap: 8px; }
+  .about-capability-grid > .about-capability { grid-template-rows: 42px auto; gap: 7px; min-height: 83px; padding: 6px; }
+  .about-capability-grid > .about-capability > .capability-tab-visual { height: 42px; }
+  .about-capability-grid .capability-tab-copy b { font-size: 9px; }
+  .about-capability-grid .capability-tab-copy small { font-size: 6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .about-capability-grid > .about-capability,
+  .about-capability-grid > .about-capability::before { transition: none; }
+}
