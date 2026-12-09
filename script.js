@@ -1261,6 +1261,8 @@
       }
       const bagCount = store?.querySelector("[data-bag-count]");
       if (bagCount) bagCount.textContent = "0";
+      store?.querySelector("[data-shop-bag]")?.setAttribute("aria-expanded", "false");
+      store?.classList.remove("is-bag-open");
       store?.querySelectorAll("[data-inventory-item]").forEach((item) => {
         const defaults = { runner: "12", tote: "8", jacket: "7" };
         const stock = defaults[item.dataset.inventoryItem] || "0";
@@ -1275,16 +1277,26 @@
       const payment = profileDialog.querySelector(".payment-concept");
       payment?.classList.remove("is-paid");
       if (payment) {
+        payment.classList.remove("is-week-view");
         payment.querySelector("[data-saas-status]").textContent = "Due today";
         payment.querySelector("[data-saas-feedback]").textContent = "Confirm the incoming payment to update the books.";
         payment.querySelector("[data-saas-paid]").innerHTML = "Confirm payment <span>↗</span>";
         payment.querySelector("[data-saas-paid]").disabled = false;
         payment.querySelector(".saas-invoice-card")?.classList.remove("is-paid");
-        const recentStatus = payment.querySelector(".saas-recent .is-processing");
+        const recentStatus = payment.querySelector(".saas-recent .is-processing, .saas-recent .is-paid");
         if (recentStatus) { recentStatus.className = "is-processing"; recentStatus.textContent = "Processing"; }
         const revenue = payment.querySelector(".saas-stats article b");
         if (revenue) revenue.textContent = "$48,290";
+        payment.querySelector("[data-saas-revenue-caption]").textContent = "compared to last month";
+        payment.querySelector("[data-saas-target]").textContent = "Target $45k";
+        payment.querySelector("[data-saas-range-caption]").textContent = "Steady growth across the month";
+        const rangeButton = payment.querySelector("[data-saas-range]");
+        if (rangeButton) { rangeButton.setAttribute("aria-pressed", "false"); rangeButton.innerHTML = "Last 30 days⌄"; }
+        payment.querySelectorAll(".saas-chart-axis span").forEach((label, index) => { label.textContent = ["01 JUN", "08 JUN", "15 JUN", "22 JUN", "30 JUN"][index]; });
+        payment.querySelectorAll("[data-orders-toggle]").forEach((toggle) => { toggle.setAttribute("aria-expanded", "false"); toggle.textContent = "View all →"; });
+        payment.querySelectorAll(".saas-order-extra").forEach((row) => { row.hidden = true; });
       }
+      profileDialog.querySelector("[data-site-nav='objects']")?.click();
       const identity = profileDialog.querySelector(".identity-concept");
       identity?.style.removeProperty("--identity-accent");
       identity?.querySelectorAll("[data-identity-swatch]").forEach((chip, index) => { chip.style.backgroundColor = ["#E78360", "#315CA8", "#B9CAE5", "#F3EBDD", "#293A54"][index]; });
@@ -1298,6 +1310,16 @@
       if (walletBalance) walletBalance.innerHTML = "$12,840<span>.50</span>";
       profileDialog.querySelector(".wallet-phone")?.classList.remove("is-card-view");
       profileDialog.querySelector(".wallet-toast")?.classList.remove("is-visible");
+      profileDialog.querySelectorAll(".wallet-activity-extra").forEach((row) => { row.hidden = true; });
+      const activityToggle = profileDialog.querySelector("[data-wallet-activity-toggle]");
+      if (activityToggle) { activityToggle.setAttribute("aria-expanded", "false"); activityToggle.textContent = "See all"; }
+      profileDialog.querySelectorAll("[data-saas-nav]").forEach((item) => { const active = item.dataset.saasNav === "overview"; item.classList.toggle("is-current", active); item.setAttribute("aria-current", String(active)); });
+      const saasNotice = profileDialog.querySelector("[data-saas-notice]");
+      if (saasNotice) { saasNotice.hidden = true; saasNotice.textContent = ""; }
+      const campaignToggle = profileDialog.querySelector("[data-ads-campaign-toggle]");
+      if (campaignToggle) { campaignToggle.setAttribute("aria-expanded", "false"); campaignToggle.textContent = "View campaign →"; }
+      const campaignDetail = profileDialog.querySelector("[data-ads-campaign-detail]");
+      if (campaignDetail) campaignDetail.hidden = true;
       const adsButton = profileDialog.querySelector(".ads-date-toggle");
       if (adsButton) {
         adsButton.setAttribute("aria-pressed", "false");
@@ -1454,9 +1476,60 @@
         size.parentElement.querySelectorAll("button").forEach((item) => item.classList.toggle("is-size-active", item === size));
       });
     });
-    profileDialog.querySelector(".site-shop")?.addEventListener("click", () => {
+    profileDialog.querySelectorAll("[data-site-nav]").forEach((navButton) => {
+      navButton.addEventListener("click", () => {
+        const site = navButton.closest(".website-concept");
+        const views = {
+          objects: { kicker: "MADE FOR SLOW MORNINGS", title: "Room to<br><em>feel at home.</em>", description: "Thoughtful pieces for the rituals that make a day yours.", action: "Explore the collection", foot: "Objects with a little more feeling." },
+          story: { kicker: "A SMALL STUDIO, WITH A POINT OF VIEW", title: "Made with<br><em>intention.</em>", description: "A thoughtful practice built around craft, useful ideas, and everyday life.", action: "Meet the makers", foot: "Independent by nature. Thoughtful by design." },
+          journal: { kicker: "FIELD NOTES / 01", title: "Notes from<br><em>slow living.</em>", description: "Stories about good materials, small rituals, and making room for what matters.", action: "Read the journal", foot: "Field note 01 · On making room." }
+        };
+        const view = views[navButton.dataset.siteNav];
+        if (!site || !view) return;
+        site.dataset.siteView = navButton.dataset.siteNav;
+        site.querySelectorAll("[data-site-nav]").forEach((item) => {
+          const active = item === navButton;
+          item.classList.toggle("is-current", active);
+          item.setAttribute("aria-current", String(active));
+        });
+        site.querySelector("[data-site-kicker]").textContent = view.kicker;
+        site.querySelector("[data-site-title]").innerHTML = view.title;
+        site.querySelector("[data-site-description]").textContent = view.description;
+        site.querySelector("[data-site-action]").innerHTML = `${view.action} <b>↗</b>`;
+        site.querySelector(".site-foot span:first-child").textContent = view.foot;
+        site.querySelector(".site-foot")?.classList.remove("is-note-open");
+      });
+    });
+    profileDialog.querySelector("[data-site-action]")?.addEventListener("click", (event) => {
+      const site = event.currentTarget.closest(".website-concept");
+      const destinations = { objects: "stores", story: "identity" };
+      const target = destinations[site?.dataset.siteView || "objects"];
+      if (target) {
+        const tab = aboutCapabilities.find((item) => item.dataset.prototype === target);
+        if (tab) selectAboutCapability(tab);
+      } else {
+        const foot = site?.querySelector(".site-foot span:first-child");
+        if (foot) { foot.textContent = "Field note opened · On making room"; foot.closest(".site-foot")?.classList.add("is-note-open"); }
+      }
+    });
+    profileDialog.querySelector("[data-site-bag]")?.addEventListener("click", () => {
       const storeTab = aboutCapabilities.find((item) => item.dataset.prototype === "stores");
-      if (storeTab) selectAboutCapability(storeTab);
+      if (!storeTab) return;
+      selectAboutCapability(storeTab);
+      profileDialog.querySelector("[data-shop-bag]")?.click();
+    });
+    profileDialog.querySelector("[data-shop-bag]")?.addEventListener("click", (event) => {
+      const button = event.currentTarget;
+      const store = button.closest(".store-concept");
+      const open = button.getAttribute("aria-expanded") !== "true";
+      const count = Number(store?.querySelector("[data-bag-count]")?.textContent || 0);
+      button.setAttribute("aria-expanded", String(open));
+      store?.classList.toggle("is-bag-open", open);
+      const feedback = store?.querySelector("[data-cart-feedback]");
+      if (feedback) {
+        feedback.textContent = open ? (count ? "Your bag · 1 Cloudline Runner · $84" : "Your bag is empty · add the Cloudline Runner to start.") : (count ? "✓ Added to your bag · ready to ship" : "Fast dispatch · Easy returns");
+        feedback.classList.toggle("is-success", open && count > 0);
+      }
     });
 
     profileDialog.querySelectorAll("[data-brand-color]").forEach((swatch) => {
@@ -1508,6 +1581,78 @@
       if (revenue) revenue.textContent = "$50,690";
     });
 
+    const showSaasNotice = (panel, message) => {
+      const notice = panel?.querySelector("[data-saas-notice]");
+      if (!notice) return;
+      notice.textContent = message;
+      notice.hidden = !message;
+    };
+    profileDialog.querySelectorAll("[data-saas-nav]").forEach((navButton) => {
+      navButton.addEventListener("click", () => {
+        const dashboard = navButton.closest(".payment-concept");
+        const view = navButton.dataset.saasNav;
+        dashboard.querySelectorAll("[data-saas-nav]").forEach((item) => {
+          const active = item === navButton;
+          item.classList.toggle("is-current", active);
+          item.setAttribute("aria-current", String(active));
+        });
+        if (view === "inventory") {
+          const storeTab = aboutCapabilities.find((item) => item.dataset.prototype === "stores");
+          if (storeTab) selectAboutCapability(storeTab);
+          return;
+        }
+        let destination;
+        if (view === "overview") destination = dashboard.querySelector(".saas-welcome");
+        if (view === "orders" || view === "customers") {
+          destination = dashboard.querySelector(".saas-recent");
+          const ordersToggle = destination?.querySelector("[data-orders-toggle]");
+          if (ordersToggle?.getAttribute("aria-expanded") !== "true") ordersToggle?.click();
+          if (view === "customers") showSaasNotice(dashboard, "Customer activity · 4 sample accounts across recent orders.");
+          else showSaasNotice(dashboard, "Latest orders · showing all sample orders.");
+        }
+        if (view === "payments") destination = dashboard.querySelector(".saas-invoice-card");
+        if (!destination) return;
+        destination.tabIndex = -1;
+        destination.scrollIntoView({ behavior: "smooth", block: "center" });
+        destination.focus({ preventScroll: true });
+      });
+    });
+    profileDialog.querySelector("[data-saas-notifications]")?.addEventListener("click", (event) => {
+      const panel = event.currentTarget.closest(".payment-concept");
+      const notice = panel?.querySelector("[data-saas-notice]");
+      const wasVisible = notice && !notice.hidden;
+      showSaasNotice(panel, wasVisible ? "" : "You’re all caught up · no new alerts.");
+    });
+    profileDialog.querySelector("[data-saas-new-order]")?.addEventListener("click", () => {
+      const storeTab = aboutCapabilities.find((item) => item.dataset.prototype === "stores");
+      if (!storeTab) return;
+      selectAboutCapability(storeTab);
+      profileDialog.querySelector(".cart-toggle")?.focus({ preventScroll: true });
+    });
+    profileDialog.querySelector("[data-saas-range]")?.addEventListener("click", (event) => {
+      const button = event.currentTarget;
+      const weekly = button.getAttribute("aria-pressed") !== "true";
+      const panel = button.closest(".payment-concept");
+      button.setAttribute("aria-pressed", String(weekly));
+      button.innerHTML = weekly ? "Last 7 days⌄" : "Last 30 days⌄";
+      panel.classList.toggle("is-week-view", weekly);
+      panel.querySelector("[data-saas-range-caption]").textContent = weekly ? "Daily revenue · last 7 days" : "Steady growth across the month";
+      panel.querySelector("[data-saas-revenue]").textContent = weekly ? "$12,840" : "$48,290";
+      panel.querySelector("[data-saas-revenue-caption]").textContent = weekly ? "across the last 7 days" : "compared to last month";
+      panel.querySelector("[data-saas-target]").textContent = weekly ? "Target $12k" : "Target $45k";
+      panel.querySelectorAll(".saas-chart-axis span").forEach((label, index) => {
+        label.textContent = (weekly ? ["10 JUN", "12 JUN", "14 JUN", "16 JUN", "17 JUN"] : ["01 JUN", "08 JUN", "15 JUN", "22 JUN", "30 JUN"])[index];
+      });
+    });
+    profileDialog.querySelector("[data-orders-toggle]")?.addEventListener("click", (event) => {
+      const button = event.currentTarget;
+      const expanded = button.getAttribute("aria-expanded") !== "true";
+      button.setAttribute("aria-expanded", String(expanded));
+      button.textContent = expanded ? "Show less ↑" : "View all →";
+      button.closest(".saas-recent").querySelectorAll(".saas-order-extra").forEach((row) => { row.hidden = !expanded; });
+      showSaasNotice(button.closest(".payment-concept"), expanded ? "Showing all four recent orders." : "Showing the two newest orders.");
+    });
+
     const walletToast = profileDialog.querySelector(".wallet-toast");
     let walletToastTimer;
     profileDialog.querySelectorAll("[data-wallet-action]").forEach((action) => {
@@ -1540,6 +1685,26 @@
       panel.querySelector("[data-ad-roas]").textContent = monthly ? "4.2×" : "3.8×";
       panel.querySelector("[data-ad-clicks]").textContent = monthly ? "5,642" : "1,284";
       panel.querySelector("[data-ad-chart-total]").textContent = monthly ? "$7,728.84" : "$1,834.20";
+    });
+    profileDialog.querySelector("[data-wallet-activity-toggle]")?.addEventListener("click", (event) => {
+      const button = event.currentTarget;
+      const expanded = button.getAttribute("aria-expanded") !== "true";
+      button.setAttribute("aria-expanded", String(expanded));
+      button.textContent = expanded ? "Show less" : "See all";
+      button.closest(".wallet-activity").querySelectorAll(".wallet-activity-extra").forEach((row) => { row.hidden = !expanded; });
+      walletToast.textContent = expanded ? "Showing all recent activity" : "Showing latest activity";
+      walletToast.classList.add("is-visible");
+      window.clearTimeout(walletToastTimer);
+      walletToastTimer = window.setTimeout(() => walletToast.classList.remove("is-visible"), 1900);
+    });
+    profileDialog.querySelector("[data-ads-campaign-toggle]")?.addEventListener("click", (event) => {
+      const button = event.currentTarget;
+      const detail = button.closest(".ads-concept").querySelector("[data-ads-campaign-detail]");
+      const expanded = button.getAttribute("aria-expanded") !== "true";
+      button.setAttribute("aria-expanded", String(expanded));
+      button.textContent = expanded ? "Hide details ↑" : "View campaign →";
+      detail.hidden = !expanded;
+      if (expanded) detail.scrollIntoView({ behavior: "smooth", block: "nearest" });
     });
 
     profileDialog.querySelector(".route-replay")?.addEventListener("click", (event) => {

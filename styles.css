@@ -7227,3 +7227,29 @@ body[data-active-view="about"] .site-header {
 @media (prefers-reduced-motion: reduce) {
   .prototype-panel.is-demoing * { animation-duration: .01ms !important; animation-delay: 0ms !important; }
 }
+.site-nav .site-nav-item { padding: 0; border: 0; border-bottom: 1px solid transparent; background: transparent; color: #67736A; font: inherit; cursor: pointer; transition: color 150ms ease,border-color 150ms ease; }
+.site-nav .site-nav-item:hover,.site-nav .site-nav-item.is-current { border-bottom-color: #C16E50; color: #233B32; }
+.site-nav .site-bag[aria-expanded="true"],.shop-bag[aria-expanded="true"] { border-color: #315CA8; background: #EEF3FB; }
+.site-foot.is-note-open { color: #315CA8; }
+.site-foot.is-note-open span:first-child::before { content: "↳ "; }
+.store-concept.is-bag-open .shop-bag { border-color: #E78360; background: #FFF5EE; color: #98573D; }
+.saas-notice { margin: 0 0 8px; padding: 7px 9px; border: 1px solid #D7E6F8; border-radius: 5px; background: #F1F7FF; color: #426184; font: 7px/1.35 var(--font-sans); }
+.saas-notice[hidden] { display: none; }
+.saas-sidebar > button[aria-current="page"] { background: #344861; color: white; box-shadow: inset 2px 0 #79A7F3; }
+.saas-sidebar > button:focus-visible,.saas-main button:focus-visible,.site-nav button:focus-visible { outline: 2px solid #4776C1; outline-offset: 2px; }
+.payment-concept.is-week-view .saas-chart-line { stroke: #18A978; }
+.payment-concept.is-week-view .saas-chart-fill { fill: rgba(24,169,120,.13); }
+.payment-concept.is-week-view .saas-chart circle { stroke: #18A978; }
+.saas-recent > div.saas-order-extra[hidden],.wallet-activity > div.wallet-activity-extra[hidden],.ads-campaign-detail[hidden] { display: none !important; }
+.saas-recent [data-orders-toggle],.wallet-activity-heading [data-wallet-activity-toggle],.ads-footer-note [data-ads-campaign-toggle] { padding: 2px 4px; border: 0; border-radius: 4px; background: transparent; color: #4776C1; font: 6px var(--font-sans); cursor: pointer; }
+.saas-recent [data-orders-toggle]:hover,.wallet-activity-heading [data-wallet-activity-toggle]:hover,.ads-footer-note [data-ads-campaign-toggle]:hover { background: #EEF3FB; }
+.ads-campaign-detail { display: grid; gap: 5px; margin-top: 8px; padding: 11px 13px; border: 1px solid #E5EAF2; border-radius: 8px; background: #FFFFFF; color: #384960; }
+.ads-campaign-detail b { font: 600 9px var(--font-sans); }
+.ads-campaign-detail span { color: #2C9A63; font: 8px var(--font-mono); }
+.ads-campaign-detail small { color: #798698; font: 7px var(--font-sans); }
+.ads-footer-note [data-ads-campaign-toggle] { margin-left: auto; white-space: nowrap; }
+@media (max-width: 560px) {
+  .site-nav .site-nav-item { font-size: 7px; }
+  .saas-notice { font-size: 6px; }
+  .ads-campaign-detail { padding: 9px; }
+}
