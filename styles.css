@@ -7025,8 +7025,13 @@ body[data-active-view="about"] .site-header {
 @media (prefers-reduced-motion: reduce) { .shop-shoe,.site-shop,.saas-paid-button { transition: none; } }
 .identity-concept { --identity-accent: #E78360; }
 .identity-logo-lockup h3 { font-family: "Instrument Serif", Georgia, serif; }
-.identity-type-toggle { justify-self: start; padding: 5px 7px; border: 1px solid #E5E1D8; border-radius: 999px; background: #FFFFFFB8; color: #657184; font: 6px var(--font-sans); cursor: pointer; transition: border-color 150ms ease,color 150ms ease; }
-.identity-type-toggle:hover { border-color: #315CA8; color: #315CA8; }
+.identity-type-toggle { justify-self: start; min-height: 42px; padding: 10px 16px; border: 1px solid #293A54; border-radius: 999px; background: #293A54; color: #FFFFFF; font: 600 11px var(--font-sans); cursor: pointer; box-shadow: 0 4px 10px rgba(41,58,84,.16); transition: border-color 160ms ease,color 160ms ease,background 160ms ease,transform 160ms ease,box-shadow 160ms ease; }
+.identity-type-toggle:hover { transform: translateY(-1px); border-color: #315CA8; background: #315CA8; color: #FFFFFF; box-shadow: 0 7px 15px rgba(49,92,168,.22); }
+.identity-type-toggle[aria-pressed="true"] { border-color: #315CA8; background: #315CA8; }
+.identity-type-toggle:focus-visible { outline: 3px solid rgba(49,92,168,.35); outline-offset: 3px; }
+@media (max-width: 560px) {
+  .identity-type-toggle { min-height: 40px; padding: 9px 13px; font-size: 10px; }
+}
 .identity-palette span[data-identity-swatch] { background: #E78360; }
 .identity-palette span[data-identity-swatch]:nth-child(2) { background: #315CA8; }
 .identity-palette span[data-identity-swatch]:nth-child(3) { background: #B9CAE5; }
